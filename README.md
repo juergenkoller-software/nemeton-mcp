@@ -1,7 +1,7 @@
 # Nemeton MCP Server
 
 [![Swift](https://img.shields.io/badge/Swift-5.9+-orange.svg)](https://swift.org)
-[![Platform](https://img.shields.io/badge/platform-macOS%2014%2B-blue.svg)](https://apple.com/macos)
+[![Platform](https://img.shields.io/badge/platform-macOS%2015%2B-blue.svg)](https://apple.com/macos)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/protocol-MCP-purple.svg)](https://modelcontextprotocol.io)
 [![juergenkoller-software/nemeton-mcp MCP server](https://glama.ai/mcp/servers/juergenkoller-software/nemeton-mcp/badges/score.svg)](https://glama.ai/mcp/servers/juergenkoller-software/nemeton-mcp)
@@ -16,9 +16,9 @@ This is the official [Model Context Protocol](https://modelcontextprotocol.io) b
 
 ## What you can do
 
-> "Claude, spin up an Ubuntu 24.04 VM with 4 CPUs and 8 GB RAM, install Docker, and tell me when it's ready."
+> "Claude, start a fresh macOS VM, take a snapshot, open the app in the VM and fill in the form. If anything goes wrong, roll back to the snapshot."
 
-The MCP server exposes **50+ tools** across these categories:
+The MCP server exposes **more than 200 tools**. A selection by category:
 
 | Category | Tools |
 |---|---|
@@ -28,15 +28,16 @@ The MCP server exposes **50+ tools** across these categories:
 | **Console** | `send_console`, `read_console`, `console_execute`, `take_screenshot` |
 | **Networking & Files** | `vm_ip`, `ssh_execute`, `file_upload`, `file_download`, `file_list` |
 | **GUI Control** | `gui_launch`, `gui_windows`, `vscode_command`, `select_vm` |
+| **Apps in the VM** | `vm_launch_app`, `vm_get_apps`, `vm_click_element`, `vm_input_type`, `vm_get_ax_tree` |
+| **Dialogs** | `vm_dialogs`, `vm_dialog_answer` |
 | **Clipboard Bridge** | `clipboard_read`, `clipboard_write` |
 | **Host Info** | `get_host_info`, `get_metrics` |
 | **Storage** | `resize_disk`, `export_vm`, `import_vm` |
-| **Distros** | `list_distros` (Ubuntu, Debian, Fedora, Arch — auto-download ISOs) |
 | **Display** | `fullscreen_enter`, `fullscreen_exit`, `fullscreen_toggle` |
 | **Webhooks** | `list_webhooks`, `register_webhook`, `delete_webhook` |
 | **Runtime** | `vm_runtime`, `vm_errors`, `list_downloads` |
 
-Each tool returns structured JSON with VM state, snapshot metadata, console output, or operation result.
+Each tool returns structured JSON with VM state, snapshot metadata, console output, or operation result. The full list is announced by the app on `tools/list` after `initialize`.
 
 ---
 
@@ -44,9 +45,9 @@ Each tool returns structured JSON with VM state, snapshot metadata, console outp
 
 ### Prerequisites
 
-1. **macOS 14 (Sonoma) or later** — required for `Virtualization.framework` features.
+1. **Mac with Apple silicon, macOS 15 (Sequoia) or later** — Nemeton's own requirement.
 2. **Nemeton app installed and running** — [get it here](https://juergenkoller.software/en/nemeton/?mtm_source=mcp&mtm_medium=agent&mtm_campaign=nemeton-mcp&mtm_content=github-readme).
-3. **Swift 5.9+** (Xcode 15+) if you want to build from source. Pre-built binaries are also available.
+3. **Swift 5.9+** (Xcode 15+) to build the bridge from source.
 
 ### Build from source
 
@@ -59,7 +60,7 @@ swift build -c release
 
 ### Pre-built binary
 
-Download the latest `NemetonMCP` binary from the [Releases page](https://github.com/juergenkoller-software/nemeton-mcp/releases).
+There is no pre-built macOS binary; build from source as shown above. The binary attached to [Releases](https://github.com/juergenkoller-software/nemeton-mcp/releases) is a static Linux x86_64 build for container-based MCP registries such as Glama; it does not run on macOS.
 
 ---
 
@@ -135,12 +136,12 @@ Nemeton gives every AI agent its own isolated macOS VM on your own Macs, so agen
 - **Targeted** — via MCP the agent gets exactly the tools the task needs
 - **Visible** — you see every step and approve what the agent may not do on its own
 - **CoW snapshots on APFS** — save VM states without wasting disk
-- **REST API + WebSocket events** for your own automation
+- **REST API with webhooks** for your own automation
 - **MCP server** (this repo) for Claude and other AI agents
 - **Local AI option** — run Nemeton's assistant on a local model via Ollama
 - **Native performance** — uses Apple's framework directly, no QEMU overhead
 
-Business licence: EUR 249 net per Mac and year (annual subscription); companies that register by 15 Dec 2026 get the first year free. → **[Nemeton for companies](https://juergenkoller.software/en/nemeton/?mtm_source=mcp&mtm_medium=agent&mtm_campaign=nemeton-mcp&mtm_content=github-readme)**
+Nemeton is in beta and a free download. Companies use the annual subscription “Nemeton for Business”: EUR 249 net per Mac and year, 15% less from 10 Macs. → **[Nemeton for companies](https://juergenkoller.software/en/nemeton/?mtm_source=mcp&mtm_medium=agent&mtm_campaign=nemeton-mcp&mtm_content=github-readme)** · [Download in the store](https://store.juergenkoller.software/en/apps/nemeton?mtm_source=mcp&mtm_medium=agent&mtm_campaign=nemeton-mcp&mtm_content=github-readme)
 
 ---
 
@@ -153,4 +154,4 @@ MIT — see [LICENSE](LICENSE). The bridge is open source; the Nemeton app itsel
 - **Bridge bugs:** [open an issue](https://github.com/juergenkoller-software/nemeton-mcp/issues)
 - **App support:** [support@juergenkoller.software](mailto:support@juergenkoller.software)
 
-Built by [Juergen Koller Software GmbH](https://juergenkoller.software).
+Built by [Jürgen Koller Software GmbH](https://juergenkoller.software).
