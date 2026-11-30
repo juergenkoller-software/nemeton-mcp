@@ -18,6 +18,8 @@ This is the official [Model Context Protocol](https://modelcontextprotocol.io) b
 
 > "Claude, start a fresh macOS VM, take a snapshot, open the app in the VM and fill in the form. If anything goes wrong, roll back to the snapshot."
 
+> "Claude, spin up an Ubuntu 24.04 VM with 4 CPUs and 8 GB RAM, install Docker over SSH, and tell me when it's ready."
+
 The MCP server exposes **more than 200 tools**. A selection by category:
 
 | Category | Tools |
@@ -33,6 +35,7 @@ The MCP server exposes **more than 200 tools**. A selection by category:
 | **Clipboard Bridge** | `clipboard_read`, `clipboard_write` |
 | **Host Info** | `get_host_info`, `get_metrics` |
 | **Storage** | `resize_disk`, `export_vm`, `import_vm` |
+| **Linux distros** | `list_distros` (Ubuntu, Debian, Fedora, Alpine, openSUSE, Rocky Linux, Arch Linux — automatic download, or your own ISO) |
 | **Display** | `fullscreen_enter`, `fullscreen_exit`, `fullscreen_toggle` |
 | **Webhooks** | `list_webhooks`, `register_webhook`, `delete_webhook` |
 | **Runtime** | `vm_runtime`, `vm_errors`, `list_downloads` |
@@ -45,7 +48,7 @@ Each tool returns structured JSON with VM state, snapshot metadata, console outp
 
 ### Prerequisites
 
-1. **Mac with Apple silicon, macOS 15 (Sequoia) or later** — Nemeton's own requirement.
+1. **macOS 15 (Sequoia) or later** — Nemeton's own requirement. macOS VMs need a Mac with Apple silicon; Linux VMs run on Apple silicon (ARM64) and Intel Macs (x86_64).
 2. **Nemeton app installed and running** — [get it here](https://juergenkoller.software/en/nemeton/?mtm_source=mcp&mtm_medium=agent&mtm_campaign=nemeton-mcp&mtm_content=github-readme).
 3. **Swift 5.9+** (Xcode 15+) to build the bridge from source.
 
@@ -135,6 +138,7 @@ Nemeton gives every AI agent its own isolated macOS VM on your own Macs, so agen
 - **Isolated** — each agent runs in its own macOS VM on your hardware
 - **Targeted** — via MCP the agent gets exactly the tools the task needs
 - **Visible** — you see every step and approve what the agent may not do on its own
+- **Linux VMs too** — Ubuntu, Debian, Fedora, Arch and more, controlled via MCP, REST and SSH (the in-guest app and dialog tools are for macOS VMs)
 - **CoW snapshots on APFS** — save VM states without wasting disk
 - **REST API with webhooks** for your own automation
 - **MCP server** (this repo) for Claude and other AI agents
